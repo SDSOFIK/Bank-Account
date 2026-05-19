@@ -67,8 +67,68 @@
    
 </div>
 
+    </div>
+
+
+    <!-- withdraw and deposit method -->
+<div class="method grid grid-cols-2 md:grid-cols-2 place-items-center">
+ 
+
+    <button onclick="withdraw()" class="btn cursor-pointer w-50 h-20 bg-green-600 p-5 m-8 font-bold text-white rounded-2xl pointer-coarse:not-first: hover:bg-green-400">Withdraw</button>
+
+    <button onclick="deposit()" class="btn cursor-pointer w-50 h-20 bg-green-600 p-5 m-8 font-bold text-white rounded-2xl hover:bg-green-400">Deposit</button>
+</div>
+
+
+
+
+    <!-- Deposit Popup -->
+<div id="popup"
+class=" hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+
+   
+    <div class="relative bg-white w-[90%] md:w-[400px] p-8 rounded-3xl shadow-2xl">
+
+        <!-- Close Button -->
+        <button onclick="closeModal()"
+        class="absolute top-3 right-4 text-2xl font-bold text-red-500 hover:text-red-700">
+            ✕
+        </button>
+
+        
+        <h1 id="popupTitle"
+        class="text-3xl font-bold text-center text-gray-700 mb-6">
+            Deposit Money
+        </h1>
+
+       
+        <input
+        id="amount"
+        type="number"
+        placeholder="Enter Amount X 500"
+        class="w-full border-2 border-gray-300 p-4 rounded-xl outline-none focus:border-green-500 text-lg">
+         <p id="message" class="text-center font-bold mt-3"></p>
+        <!-- Buttons -->
+        <div class="flex gap-4 mt-6">
+
+            <button
+            class="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 rounded-xl font-bold"
+            onclick="closeModal()">
+                Cancel
+            </button>
+
+            <button
+            id="submitBtn"
+            onclick="checkDeposit()"
+            class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold">
+                Submit
+            </button>
+
+        </div>
 
     </div>
+</div>
+
 
     <script src="main.js"></script>
 </body>
