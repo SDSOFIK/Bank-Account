@@ -54,7 +54,7 @@
 <h1 class="absolute bottom-7 right-6 font-serif text-3xl text-white" >VISA</h1>
 <p class="absolute bottom-1 right-6 font-serif  text-white">GOLD</p>
 
-<h1 class="absolute text-white font-serif text-3xl top-5 left-5 opacity-50">Balance : <span>500</span></h1>
+<h1 class="absolute text-white font-serif text-3xl top-5 left-5 opacity-50">Balance : <span id="Balance">500</span></h1>
 
   </div>
 
@@ -84,7 +84,7 @@
 
     <!-- Deposit Popup -->
 <div id="popup"
-class=" hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+class=" fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
 
    
     <div class="relative bg-white w-[90%] md:w-[400px] p-8 rounded-3xl shadow-2xl">
@@ -119,7 +119,60 @@ class=" hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
 
             <button
             id="submitBtn"
-            onclick="checkDeposit()"
+            onclick="addDeposit()"
+            class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold">
+                Submit
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- withdraw popup -->
+
+<div id="withdraw-popup"
+class=" fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden  ">
+
+   
+    <div class="relative bg-white w-[90%] md:w-[400px] p-8 rounded-3xl shadow-2xl">
+
+        <!-- Close Button -->
+        <button onclick="withdrawClose()"
+        class="absolute top-3 right-4 text-2xl font-bold text-red-500 hover:text-red-700">
+            ✕
+        </button>
+
+        
+        <h1 id="popupTitle"
+        class="text-3xl font-bold text-center text-gray-700 mb-6">
+            Withdraw Money
+        </h1>
+
+       <h1 
+        class="text-3xl font-bold text-center text-gray-700 mb-6">
+            Balance : <span id="total-Balance"></span>
+        </h1>
+        <input
+        id="withdrawAmount"
+        type="number"
+        placeholder="Withdraw Amount X 500"
+        class="w-full border-2 border-gray-300 p-4 rounded-xl outline-none focus:border-green-500 text-lg">
+         <p id="withdrawMessageBalance" class="text-center font-bold mt-3"></p>
+         <p id="withdrawMessage" class="text-center font-bold mt-3"></p>
+        <!-- Buttons -->
+        <div class="flex gap-4 mt-6">
+
+            <button
+            class="w-full bg-gray-400 hover:bg-gray-500 text-white py-3 rounded-xl font-bold"
+            onclick="withdrawClose()">
+                Cancel
+            </button>
+
+            <button
+            id="submitBtn"
+            onclick="addDeposit()"
             class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold">
                 Submit
             </button>
