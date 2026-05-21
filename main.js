@@ -3,26 +3,33 @@ const successPopup = document.getElementById("successPopup");
 const failedPopup = document.getElementById("failedPopup");
 
 
+// deposit   popup open
+   const popup = document.getElementById("popup")
+// deposit
+const amount = document.getElementById("amount");
+const message = document.getElementById("message");
+
+// Withdraw  popup open
+
+const totalBalaence = document.getElementById("total-Balance")
+
+const WithdrawPopup = document.getElementById("withdraw-popup")
+
 
 // deposit  popup open
-
-
-    const popup = document.getElementById("popup")
+ 
     function deposit(){
    popup.classList.remove("hidden")
 
 
     }
     
-function closeModal(){
+    function closeModal(){
     popup.classList.add("hidden")
 }
 
 
 // deposit condition
-
-const amount = document.getElementById("amount");
-const message = document.getElementById("message");
 
 amount.addEventListener("keyup", ()=>{
 
@@ -44,10 +51,11 @@ amount.addEventListener("keyup", ()=>{
     }
 
 });
-
+ //deposit add
 
 function depositAdd(){
-    let value = Number(amount.value);
+    try {
+        let value = Number(amount.value);
     let depositBalance = Number(Balance.innerText)
 
 if(value % 500 !== 0 || value <=0 ){
@@ -65,26 +73,21 @@ if(value % 500 !== 0 || value <=0 ){
        Balance.innerHTML = depositBalance;
        totalBalaence.innerHTML = depositBalance;
         closeModal()
-
-successPopup.classList.remove("hidden")
-setTimeout(()=>{
-    successPopup.classList.add("hidden")
-}, 1000)
+    amount.value = ""
+    successPopup.classList.remove("hidden")
+    setTimeout(()=>{
+        successPopup.classList.add("hidden")
+    }, 1000)
+        }
+    } catch (error) {
+               console.error("Deposit Error:", error);
+ 
     }
-}
+    }
 
 
 
-
-
-// Withdraw  popup open
-
-const totalBalaence = document.getElementById("total-Balance")
-
-const WithdrawPopup = document.getElementById("withdraw-popup")
-
-totalBalaence.innerHTML =    Balance.innerText ;
-
+    // Withdraw  popup open
 
 function withdraw(){
     WithdrawPopup.classList.remove("hidden")
@@ -134,10 +137,14 @@ withdrawAmount.addEventListener("keyup", ()=>{
 
 });
 
-// wintdraw 
+// winthdraw 
 
 function withdrawAdd(){
-    const winthdrawBalance = Number(Balance.innerText)
+
+
+    try {
+
+         let winthdrawBalance = Number(Balance.innerText)
     let value = Number(withdrawAmount.value);
     if(value % 500 !== 0 || value <=0 || winthdrawBalance < value ){
 
@@ -153,10 +160,11 @@ function withdrawAdd(){
     else{
 
        winthdrawBalance -= value
+       console.log(winthdrawBalance)
        Balance.innerHTML = winthdrawBalance;
        totalBalaence.innerHTML = winthdrawBalance;
-
-        closeModal()
+        withdrawClose()
+        withdrawAmount.value = ""
 
 successPopup.classList.remove("hidden")
 setTimeout(()=>{
@@ -164,6 +172,13 @@ setTimeout(()=>{
 }, 1000)
   
 
+  
     }
+        
+    } catch (error) {
+        console.error("Withdraw Error:", error);
+    }
+
+   
 
 }
